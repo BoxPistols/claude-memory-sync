@@ -87,7 +87,8 @@ PATTERNS=(
   # Anthropic API key (sk-ant- プレフィックス形式)
   'sk-ant-[A-Za-z0-9_-]{30,}'
   # OpenAI / 汎用 sk- プレフィックス
-  'sk-[A-Za-z0-9_-]{20,}'
+  # 直前が英数字のものは除く。task-やask-で始まる長いハイフン区切りの名前に一致するため
+  '(^|[^A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}'
   'sk_live_[0-9A-Za-z]{20,}'         # Stripe 秘密鍵
   'rk_live_[0-9A-Za-z]{20,}'         # Stripe restricted key
 

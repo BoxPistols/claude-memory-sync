@@ -6,6 +6,9 @@
 
 ### Fixed
 
+- **シークレット検査が普通の単語に反応し、自動pushが止まる問題** —
+  `ask-`や`task-`で始まる長いハイフン区切りの名前に、`sk-`の形が一致していた。
+  直前が英数字のものを除くようにし、`tests/smoke.sh`に確認を追加
 - **`cm sync` がクリーンツリー時に未 push commit を push しない問題** —
   Stop hook が auto commit した後 (ワーキングツリーはクリーン) に `cm` を
   実行すると、「✓ 変更なし」と表示して history scan だけ行い、ahead な
