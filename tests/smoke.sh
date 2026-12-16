@@ -44,6 +44,10 @@ if bash "$REPO_ROOT/hooks/scan-secrets.sh" >/dev/null 2>&1; then ng "scan-secret
 if CLAUDE_MEMORY_SKIP_SECRET_SCAN=1 bash "$REPO_ROOT/hooks/scan-secrets.sh" >/dev/null 2>&1; then ok "scan-secrets: bypass flag allows commit"; else ng "scan-secrets: bypass flag allows commit"; fi
 git -C "$CLAUDE_MEMORY_DIR" checkout -q -- global.md
 
+echo 'link: [[ask-with-numbered-choices]] task-manage-something-long-name' >> "$CLAUDE_MEMORY_DIR/global.md"
+if bash "$REPO_ROOT/hooks/scan-secrets.sh" >/dev/null 2>&1; then ok "scan-secrets: ignores sk- inside ordinary words"; else ng "scan-secrets: ignores sk- inside ordinary words"; fi
+git -C "$CLAUDE_MEMORY_DIR" checkout -q -- global.md
+
 printf -- '-----BEGIN RSA PRIVATE KEY-----\nMIIEow==\n-----END RSA PRIVATE KEY-----\n' >> "$CLAUDE_MEMORY_DIR/global.md"
 if bash "$REPO_ROOT/hooks/scan-secrets.sh" >/dev/null 2>&1; then ng "scan-secrets: detects PEM key"; else ok "scan-secrets: detects PEM key"; fi
 git -C "$CLAUDE_MEMORY_DIR" checkout -q -- global.md
